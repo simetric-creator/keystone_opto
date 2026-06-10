@@ -319,7 +319,7 @@ window.calcularPuntajeTotal = function(answers) {
   {
     const ans = answers[14];
     let pts = 0;
-    if (ans && Array.isArray(ans.seen)) {
+    if (ans && !ans.none && Array.isArray(ans.seen)) {
       pts = ans.seen.filter(Boolean).length * S.campimetroVertical.pointsPerYes;
     }
     total += pts;
@@ -451,9 +451,13 @@ window.calcularResumenFinal = function(answers) {
     const row = find('Prueba 14');
     if (row) {
       const ans = answers[14] || {};
-      const marked = (ans.seen || []).filter(Boolean).length;
-      row.detail = `(Marcadas: ${marked}/4)`;
-      row.status = marked >= S.passFail.campimetroVerticalMinToPass ? 'PASA' : 'NO PASA';
+      if (ans.none) {
+        row.detail = '(Ninguna)';
+      } else {
+        const marked = (ans.seen || []).filter(Boolean).length;
+        row.detail = `(Marcadas: ${marked}/4)`;
+      }
+      row.status = row.score >= S.passFail.campimetroVerticalMinToPass ? 'PASA' : 'NO PASA';
     }
   }
 

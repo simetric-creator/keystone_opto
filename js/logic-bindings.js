@@ -31,6 +31,22 @@ window.OptievalLogic = window.OptievalLogic || {};
     }, 0);
   }
 
+  function checkCampimetroVerticalComplete(test, answers, markComplete, getCurrentStep) {
+    const total = (test.positions || []).length;
+    if (!answers[test.id] || !answers[test.id].seen) {
+      answers[test.id] = {
+        seen: new Array(total).fill(false),
+        none: false,
+      };
+    }
+    const model = answers[test.id];
+    const anyMarked = (model.seen || []).some(v => v === true);
+    const noneEl = document.getElementById(`campi-vert-none-${test.id}`);
+    if (anyMarked || model.none || (noneEl && noneEl.classList.contains('checked'))) {
+      markComplete(getCurrentStep());
+    }
+  }
+
   function checkStereopsisComplete(test, answers, markComplete, getCurrentStep) {
     const total = (test.figureLevels || []).length || 5;
     if (!answers[test.id] || !answers[test.id].seen) {
@@ -254,26 +270,63 @@ window.OptievalLogic = window.OptievalLogic || {};
         });
         break;
 
-      case 'campimetro-vertical':
+      case 'campimetro-vertical': {
+        const total = (test.positions || []).length;
+
         document.querySelectorAll(`input[name="campi-vert-${test.id}"]`).forEach(inp => {
           inp.addEventListener('change', () => {
             const lbl = document.getElementById(`cv-${test.id}-${inp.dataset.key}`);
             if (lbl) lbl.classList.toggle('checked', inp.checked);
 
-            if (!answers[test.id]) {
+            if (!answers[test.id] || !answers[test.id].seen) {
               answers[test.id] = {
-                seen: test.positions.map(() => false),
+                seen: new Array(total).fill(false),
+                none: false,
               };
             }
             const idx = test.positions.findIndex(p => p.key === inp.dataset.key);
             if (idx >= 0) {
               answers[test.id].seen[idx] = inp.checked;
             }
+            answers[test.id].none = false;
 
-            markComplete(getCurrentStep());
+            const noneEl = document.getElementById(`campi-vert-none-${test.id}`);
+            if (noneEl) noneEl.classList.remove('checked');
+
+            checkCampimetroVerticalComplete(test, answers, markComplete, getCurrentStep);
           });
         });
+
+        const noneBtn = document.getElementById(`campi-vert-none-${test.id}`);
+        if (noneBtn) {
+          noneBtn.addEventListener('click', function() {
+            this.classList.toggle('checked');
+            const isNone = this.classList.contains('checked');
+
+            if (!answers[test.id] || !answers[test.id].seen) {
+              answers[test.id] = {
+                seen: new Array(total).fill(false),
+                none: false,
+              };
+            }
+
+            if (isNone) {
+              answers[test.id].seen = new Array(total).fill(false);
+              answers[test.id].none = true;
+              document.querySelectorAll(`input[name="campi-vert-${test.id}"]`).forEach(inp => {
+                inp.checked = false;
+                const itemLbl = document.getElementById(`cv-${test.id}-${inp.dataset.key}`);
+                if (itemLbl) itemLbl.classList.remove('checked');
+              });
+            } else {
+              answers[test.id].none = false;
+            }
+
+            checkCampimetroVerticalComplete(test, answers, markComplete, getCurrentStep);
+          });
+        }
         break;
+      }
     }
   };
 
@@ -398,6 +451,8 @@ window.OptievalLogic = window.OptievalLogic || {};
             if (lbl) lbl.classList.add('checked');
           }
         });
+        const noneEl = document.getElementById(`campi-vert-none-${test.id}`);
+        if (noneEl && ans.none) noneEl.classList.add('checked');
         break;
       }
     }

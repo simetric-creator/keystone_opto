@@ -41,6 +41,12 @@ window.OptievalRenderers.renderCampimetroVertical = function renderCampimetroVer
     <div class="campi-vert-grid">
       ${groupsHtml}
     </div>
+    <div class="campi-vert-none-row">
+      <label class="color-toggle" id="campi-vert-none-${test.id}">
+        <input type="checkbox" name="campi-vert-none-${test.id}" />
+        Ninguna de las anteriores
+      </label>
+    </div>
     <p class="acuity-note">Criterio de pase: marcar las 4 luces periféricas (arriba y abajo, izquierda y derecha).</p>
   `;
 };
