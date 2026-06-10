@@ -1,0 +1,21 @@
+OptiEval - Resultado
+Fecha: 2026-06-09T19:26:26+02:00
+----------------------------------------
+
+RESUMEN POR PRUEBA:
+  - Prueba 1 – AV Lejana OD (20/20) => PASA
+  - Prueba 2 – AV Lejana OI (20/25) => PASA
+  - Prueba 3 – AV Lejana AO (20/25) => PASA
+  - Prueba 8 – AV Cercana OD (20/25) => PASA
+  - Prueba 9 – AV Cercana OI (20/25) => PASA
+  - Prueba 10 – AV Cercana AO (20/25) => PASA
+  - Prueba 13 – Visión Nocturna (20/25) => PASA
+  - Prueba 5 – Estereopsis (Marcadas: 1/5) => NO PASA
+  - Prueba 14 – Campímetro Vertical (Marcadas: 3/4) => NO PASA
+  - Prueba 11 – Phorias Cercanas H:5.0 V:5.0 => PASA
+  - Prueba 4 – Phorias Lejanas H:5.0 V:5.0 => PASA
+  - Prueba 12 – Encandilamiento (20/20) => PASA
+  - Prueba 6 – Discriminación Color => NO PASA
+  - Prueba 7 – Campímetro Horizontal (Sí: 8/8) => PASA
+
+DATA_JSON={"answers":{"1":{"col":"A","row":1,"noResponse":false,"snellen":"20\/20"},"2":{"col":"B","row":1,"noResponse":false,"snellen":"20\/25"},"3":{"col":"B","row":1,"noResponse":false,"snellen":"20\/25"},"4":{"horizontal":"5.0","vertical":"5.0"},"5":{"seen":[false,false,false,false,true],"noResponse":false},"6":{"seen":[true,false,false,false,false,false],"other":false,"noResponse":false},"7":{"izquierda":{"45":"si","55":"si","70":"si","85":"si"},"derecha":{"45":"si","55":"si","70":"si","85":"si"}},"8":{"col":"B","row":1,"noResponse":false,"snellen":"20\/25"},"9":{"col":"B","row":1,"noResponse":false,"snellen":"20\/25"},"10":{"col":"B","row":1,"noResponse":false,"snellen":"20\/25"},"11":{"horizontal":"5.0","vertical":"5.0"},"12":{"fila":1,"tiempo":"menos5"},"13":{"col":"B","row":1,"noResponse":false,"snellen":"20\/25"},"14":{"seen":[true,true,true,false]}},"breakdown":[{"testId":1,"name":"Prueba 1 – AV Lejana OD","score":8,"max":8,"status":"PASA","detail":"(20\/20)","snellen":"20\/20","isAcuity":true},{"testId":2,"name":"Prueba 2 – AV Lejana OI","score":7,"max":8,"status":"PASA","detail":"(20\/25)","snellen":"20\/25","isAcuity":true},{"testId":3,"name":"Prueba 3 – AV Lejana AO","score":7,"max":8,"status":"PASA","detail":"(20\/25)","snellen":"20\/25","isAcuity":true},{"testId":8,"name":"Prueba 8 – AV Cercana OD","score":7,"max":8,"status":"PASA","detail":"(20\/25)","snellen":"20\/25","isAcuity":true},{"testId":9,"name":"Prueba 9 – AV Cercana OI","score":7,"max":8,"status":"PASA","detail":"(20\/25)","snellen":"20\/25","isAcuity":true},{"testId":10,"name":"Prueba 10 – AV Cercana AO","score":7,"max":8,"status":"PASA","detail":"(20\/25)","snellen":"20\/25","isAcuity":true},{"testId":13,"name":"Prueba 13 – Visión Nocturna","score":7,"max":8,"status":"PASA","detail":"(20\/25)","snellen":"20\/25","isAcuity":true},{"testId":5,"name":"Prueba 5 – Estereopsis","score":2,"max":10,"status":"NO PASA","detail":"(Marcadas: 1\/5)"},{"testId":14,"name":"Prueba 14 – Campímetro Vertical","score":3,"max":4,"status":"NO PASA","detail":"(Marcadas: 3\/4)"},{"testId":11,"name":"Prueba 11 – Phorias Cercanas","score":0,"max":5,"status":"PASA","detail":"H:5.0 V:5.0"},{"testId":4,"name":"Prueba 4 – Phorias Lejanas","score":0,"max":5,"status":"PASA","detail":"H:5.0 V:5.0"},{"testId":12,"name":"Prueba 12 – Encandilamiento","score":8,"max":8,"status":"PASA","detail":"","snellen":"20\/20","timeDetail":"5 o menos segundos","isEncandilamiento":true},{"testId":6,"name":"Prueba 6 – Discriminación Color","score":0,"max":12,"status":"NO PASA","detail":""},{"testId":7,"name":"Prueba 7 – Campímetro Horizontal","score":8,"max":8,"status":"PASA","detail":"(Sí: 8\/8)"}],"completedAt":"2026-06-09T17:26:26.921Z"}
